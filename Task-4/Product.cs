@@ -9,7 +9,7 @@ namespace Task_4
     public class Product
     {
         public int id;
-        public string ? name;
+        public string name;
         public double price;
         public int stock;
        // public double value;
