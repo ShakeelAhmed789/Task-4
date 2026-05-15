@@ -9,13 +9,14 @@ namespace Task_4
     {
         static async Task Main(string[] args)
         {
+            
             List<Product> products = new List<Product>()
             {
-                new Product() { id = 1, name = "Books", price = 34.87, stock = 89 },
-                new Product() { id = 2, name = "Laptop", price = 999.99, stock = 70 },
-                new Product() { id = 3, name = "Smartphone", price = 499.99, stock = 43 },
-                new Product() { id = 4, name = "Headphones", price = 199.99, stock = 3 },
-                new Product() { id = 5, name = "Earphones", price = 70.0, stock = 2 }
+                new Product(1, "Books", 34.87, 89 ),
+                new Product(2, "Laptop", 999.99, 70),
+                new Product(3, "Smartphone", 499.99, 43),
+                new Product(4, "Headphones", 199.99, 3),
+                new Product(5, "Earphones", 70.0, 2)
             };
 
             int counter = products.Count;
@@ -113,6 +114,7 @@ namespace Task_4
                 }
             }
 
+            //Get User Input
             static int GetInput()
             {
                 int inputNumber;
@@ -158,7 +160,7 @@ namespace Task_4
             // Delete Products
             static void RemoveProduct(List<Product> products, int id)
             {
-                Product productToRemove = products.FirstOrDefault(p => p.id == id);
+                Product productToRemove = products.FirstOrDefault(p => p.Id == id);
 
                 if (productToRemove == null)
                 {
@@ -174,7 +176,7 @@ namespace Task_4
             // Update Products
             static void UpdateProduct(List<Product> products, int id)
             {
-                Product updateProduct = products.FirstOrDefault(p => p.id == id);
+                Product updateProduct = products.FirstOrDefault(p => p.Id == id);
 
                 if (updateProduct == null)
                 {
@@ -185,7 +187,7 @@ namespace Task_4
                     Console.Write("Enter the new name: ");
                     string newName = Console.ReadLine();
 
-                    updateProduct.name = newName;
+                    updateProduct.Name = newName;
 
                     Console.WriteLine("\nProduct updated successfully!\n");
                 }
@@ -198,7 +200,7 @@ namespace Task_4
 
                 foreach (var product in products)
                 {
-                    Console.WriteLine($"{product.id,-5} {product.name,-15} {product.price,-10} {product.stock,-10}");
+                    Console.WriteLine($"{product.Id,-5} {product.Name,-15} {product.Price,-10} {product.Stock,-10}");
                 }
 
                 Console.WriteLine();
@@ -207,7 +209,7 @@ namespace Task_4
             // Display products with stock less than 5
             static void StockLessThan5(List<Product> products)
             {
-                var filteredProducts = products.Where(p => p.stock < 5);
+                var filteredProducts = products.Where(p => p.Stock < 5);
 
                 Console.WriteLine("\n****************************************************");
                 Console.WriteLine("List of products with stock less than 5:\n");
@@ -216,7 +218,7 @@ namespace Task_4
 
                 foreach (var product in filteredProducts)
                 {
-                    Console.WriteLine($"{product.id,-5} {product.name,-15} {product.price,-10} {product.stock,-10}");
+                    Console.WriteLine($"{product.Id,-5} {product.Name,-15} {product.Price,-10} {product.Stock,-10}");
                 }
 
                 Console.WriteLine();
@@ -225,7 +227,7 @@ namespace Task_4
             // Search Product by name
             static void SearchProductByName(List<Product> products, string name)
             {
-                var productByName = products.FirstOrDefault(p => p.name == name);
+                var productByName = products.FirstOrDefault(p => p.Name == name);
 
                 Console.WriteLine("\n****************************************************");
 
@@ -237,8 +239,8 @@ namespace Task_4
 
                 Console.WriteLine($"{"ID",-5} {"Name",-15} {"Price",-15} {"Stock",-10}");
 
-                Console.WriteLine($"{productByName.id,-5} {productByName.name,-15} " +
-                                  $"{productByName.price,-15} {productByName.stock,-10}");
+                Console.WriteLine($"{productByName.Id,-5} {productByName.Name , -15} " +
+                                  $"{productByName.Price,-15} {productByName.Stock,-10}");
 
                 Console.WriteLine();
             }
@@ -246,7 +248,7 @@ namespace Task_4
             // Total inventory value
             static void TotalValueOfInventory(List<Product> products)
             {
-                double totalValue = products.Sum(p => p.price * p.stock);
+                double totalValue = products.Sum(p => p.Price * p.Stock);
 
                 Console.WriteLine("\n****************************************************");
                 Console.WriteLine($"{"Inventory Total Value:",-25} {totalValue}");
@@ -260,11 +262,12 @@ namespace Task_4
 
 /*
 
- async and await are used to run long tasks without freezing the application.
+    async and await are used to run long tasks without freezing the application.
 
-async marks a method as asynchronous.
-await waits for the task to finish without blocking the UI thread.
+    async marks a method as asynchronous.
+    await waits for the task to finish without blocking the UI thread.
 
-Without async/await, a 10-second save operation in a UI app would freeze the interface, making the app unresponsive until the operation completes.
+    Without async/await, a 10-second save operation in a UI app would freeze the interface, 
+    making the app unresponsive until the operation completes.
 
  */
