@@ -1,18 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 
 namespace Task_4
 {
     public class Product
     {
-        public int id;
-        public string name;
-        public double price;
-        public int stock;
-       // public double value;
+        private int id;
+        private string name;
+        private double price;
+        private int stock;
 
         public Product()
         {
@@ -24,7 +19,31 @@ namespace Task_4
             this.name = name;
             this.price = price;
             this.stock = stock;
-           // this.value = price * stock;
         }
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        public string Name 
+        {
+            get { return name; }
+            set { name = value; }
+        }
+
+        public double Price 
+        {
+            get { return price; }
+            set { price = value; }
+        }
+
+        public int Stock 
+        {
+            get { return stock; }
+            set { stock = value; }
+        }
+
     }
 }
